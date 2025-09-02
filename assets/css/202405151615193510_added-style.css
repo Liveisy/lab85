@@ -1,0 +1,38 @@
+a{
+color:#1580f2 !important;
+text-decoration:none;
+}
+a.download_button{
+  color:#fff !important;
+  text-decoration:none !important;
+}
+blockquote {
+    background: #eee;
+    border-left: 4px solid #006699;
+    font-size: 1em;
+    padding: 10px 20px;
+    margin: 0 0 20px;
+  	margin-right: 1rem;
+    margin-left: 1rem;
+}
+@media screen and (max-width: 600px) {
+    blockquote {
+        margin-right: 1rem;
+        margin-left: 1rem;
+    }
+   .clicksterTag {
+    	display: inline; /* Keeps <span> inline */
+	}
+	blockquote p {
+    	display: inline; /* Optionally make the entire paragraph inline if it suits your design */
+      	padding-left:0px;
+	}
+  .footer-logos {
+    max-width: 90vw;
+	}
+}
+@media (orientation: landscape) {
+  .footer-logos {
+    max-width: 90vw;
+  }
+}

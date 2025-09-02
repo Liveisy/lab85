@@ -1,0 +1,19 @@
+{
+  "url": "https://financewallet.org/lp/auto-insurance-savings/visitors/61159be7649d1d0359dbb161/689dd7e928c102260f246789/incoming?cadid=SkIC2v8s_ll&adh=reglaunchnewpolsendrvr&adi=txdl_m_sen_wm&addet=reglaunchnewpolsendrvr-txdl_m_sen_wm&adid=25226037&plc=86853&plcid=${PUBLISHER_ID}&click_id=uln3qx3dakc343us&cpc=0.0052&assetid=25226037&campid=3969729&plcdom=Outbrain",
+  "timestamp": "2025-08-25 16:26:34",
+  "capture_method": "realtime_snapshot_v2",
+  "total_duration": 87.15533089637756,
+  "resources_discovered": 29,
+  "resources_downloaded": 26,
+  "download_total_size": 431983,
+  "network_requests": 29,
+  "failed_requests": 0,
+  "console_messages": 1,
+  "html_size": 37194,
+  "download_success_rate": 89.65517241379311,
+  "realtime_features": {
+    "path_mappings": 26,
+    "immediate_downloads": 26,
+    "filter_tracking_pixels": true
+  }
+}
