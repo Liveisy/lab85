@@ -15,21 +15,30 @@ async function updateLocationContent() {
         
         let locationText = 'In Washington'; // 默认值
         
-        if (data && data.city && data.region && data.country_code) {
-            // 优先使用城市名，如果是美国则使用州名
+        if (data && data.country_code) {
+            // 无效地区名过滤列表
+            const invalidRegions = ['central', 'north', 'south', 'east', 'west', 'northeast', 'northwest', 'southeast', 'southwest'];
+            
             if (data.country_code === 'US') {
-                // 美国使用州名
-                locationText = `In ${data.region}`;
+                // 美国优先使用州名，但要确保是有效的州名
+                if (data.region && !invalidRegions.includes(data.region.toLowerCase()) && data.region.length > 2) {
+                    locationText = `In ${data.region}`;
+                } else if (data.city && data.city.length > 3) {
+                    locationText = `In ${data.city}`;
+                }
             } else {
-                // 其他国家使用城市名
-                locationText = `In ${data.city}`;
+                // 其他国家优先使用城市名
+                if (data.city && data.city.length > 3) {
+                    locationText = `In ${data.city}`;
+                } else if (data.region && !invalidRegions.includes(data.region.toLowerCase()) && data.region.length > 3) {
+                    locationText = `In ${data.region}`;
+                }
             }
-        } else if (data && data.region) {
-            // 如果没有城市信息，使用地区信息
-            locationText = `In ${data.region}`;
-        } else if (data && data.country_name) {
-            // 最后使用国家名
-            locationText = `In ${data.country_name}`;
+            
+            // 如果以上都不满足，使用国家名
+            if (locationText === 'In Washington' && data.country_name) {
+                locationText = `In ${data.country_name}`;
+            }
         }
         
         // 更新页面中的地理位置显示
