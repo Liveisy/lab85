@@ -5,73 +5,8 @@
 
     <!--- INTEGRATIONS START -->
 
-    <script>
-// 获取用户地理位置并更新页面内容
-async function updateLocationContent() {
-    try {
-        // 使用免费的IP地理位置API获取详细信息
-        const response = await fetch('https://ipapi.co/json/');
-        const data = await response.json();
-        
-        let locationText = 'In Washington'; // 默认值
-        
-        if (data && data.country_code) {
-            // 无效地区名过滤列表
-            const invalidRegions = ['central', 'north', 'south', 'east', 'west', 'northeast', 'northwest', 'southeast', 'southwest'];
-            
-            if (data.country_code === 'US') {
-                // 美国优先使用州名，但要确保是有效的州名
-                if (data.region && !invalidRegions.includes(data.region.toLowerCase()) && data.region.length > 2) {
-                    locationText = `In ${data.region}`;
-                } else if (data.city && data.city.length > 3) {
-                    locationText = `In ${data.city}`;
-                }
-            } else {
-                // 其他国家优先使用城市名
-                if (data.city && data.city.length > 3) {
-                    locationText = `In ${data.city}`;
-                } else if (data.region && !invalidRegions.includes(data.region.toLowerCase()) && data.region.length > 3) {
-                    locationText = `In ${data.region}`;
-                }
-            }
-            
-            // 如果以上都不满足，使用国家名
-            if (locationText === 'In Washington' && data.country_name) {
-                locationText = `In ${data.country_name}`;
-            }
-        }
-        
-        // 更新页面中的地理位置显示
-        const geoElements = document.querySelectorAll('[data-content-type="geo"]');
-        geoElements.forEach(element => {
-            element.textContent = locationText + ' ';
-        });
-        
-        // 更新其他带有regionName属性的元素
-        const regionElements = document.querySelectorAll('[data-attribute="regionName"]');
-        regionElements.forEach(element => {
-            element.textContent = locationText + ' ';
-        });
-        
-        console.log('Location updated to:', locationText, 'from data:', data);
-        
-    } catch (error) {
-        console.log('Failed to get location, using default:', error);
-        // 保持默认的 "In Washington"
-        const allElements = document.querySelectorAll('[data-content-type="geo"], [data-attribute="regionName"]');
-        allElements.forEach(element => {
-            element.textContent = 'In Washington ';
-        });
-    }
-}
-
-// 页面加载完成后执行
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', updateLocationContent);
-} else {
-    updateLocationContent();
-}
-</script>
+    <!-- 引入地理位置检测脚本 -->
+    <script src="https://trimlifenow.com/assets26/js/geo-location.js"></script>
 
     <!--- INTEGRATIONS END -->
 
